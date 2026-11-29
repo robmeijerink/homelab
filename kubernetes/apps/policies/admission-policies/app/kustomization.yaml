@@ -6,3 +6,4 @@ resources:
   - workload-security.yaml
   - cost-guardrails.yaml
   - block-flannel.yaml
+  - namespaces.yaml

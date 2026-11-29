@@ -34,6 +34,10 @@
       matchPackageNames: ["/fluxcd/"],
     },
     {
+      groupName: "local-path-provisioner",
+      matchPackageNames: ["/local-path-provisioner/"],
+    },
+    {
       groupName: "cilium",
       matchPackageNames: ["/cilium/"],
     },

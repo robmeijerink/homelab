@@ -17,7 +17,11 @@ configuration above the cluster is meant to move to Talos Linux on my own hardwa
   `task bootstrap:cilium`. A rebuild from scratch takes about half an hour.
 - Flux Operator syncs `main` and manages itself. SOPS decryption is in place; the repository is
   public, so Flux needs no credentials.
-- Networking, storage, backups and monitoring are not built yet.
+- Platform baseline: every namespace has a Pod Security level, `local-path` is the only default
+  StorageClass, metrics-server runs, workloads get a default-deny network policy, and admission
+  policies reject `latest` images, missing resources, host access and paid OCI volumes or load
+  balancers.
+- Gateways, certificates, private and public access, backups and monitoring are not built yet.
 
 ## Layout
 

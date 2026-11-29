@@ -6,12 +6,3 @@ metadata:
     pod-security.kubernetes.io/enforce: privileged
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: cilium-secrets
-  labels:
-    pod-security.kubernetes.io/enforce: privileged
-  annotations:
-    kustomize.toolkit.fluxcd.io/prune: disabled
