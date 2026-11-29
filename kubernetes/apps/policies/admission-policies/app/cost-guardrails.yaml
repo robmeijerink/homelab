@@ -22,12 +22,6 @@ metadata:
 spec:
   policyName: pvc-storage-class
   validationActions: [Deny, Audit]
-  matchResources:
-    namespaceSelector:
-      matchExpressions:
-        - key: pod-security.kubernetes.io/enforce
-          operator: NotIn
-          values: ["privileged"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
@@ -53,9 +47,3 @@ metadata:
 spec:
   policyName: service-load-balancer
   validationActions: [Deny, Audit]
-  matchResources:
-    namespaceSelector:
-      matchExpressions:
-        - key: pod-security.kubernetes.io/enforce
-          operator: NotIn
-          values: ["privileged"]
