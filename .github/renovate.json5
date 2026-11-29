@@ -5,6 +5,9 @@
   minimumReleaseAge: "3 days",
   prConcurrentLimit: 5,
   labels: ["dependencies"],
+  flux: {
+    managerFilePatterns: ["/^kubernetes/.+\\.yaml$/"],
+  },
   customManagers: [
     {
       customType: "regex",
