@@ -110,11 +110,12 @@ run_case() {
     waited=$((waited + 15))
   done
 
-  local msg run_id
+  local msg run_id log
   if [[ $conclusion == FAILURE ]]; then
     run_id=$(gh run list --repo "$repo" --branch "$branch" --workflow "$check" --limit 1 \
       --json databaseId --jq '.[0].databaseId')
-    if gh run view "$run_id" --repo "$repo" --log-failed | grep -qF "$reason"; then
+    log=$(gh run view "$run_id" --repo "$repo" --log-failed)
+    if grep -qF "$reason" <<<"$log"; then
       msg="$id: $check failed as expected"
     else
       msg="$id: $check failed, but not with '$reason'"
@@ -140,7 +141,8 @@ run_case t1_1 validate "is invalid"
 run_case t1_2 secrets "kind: Secret outside a *.sops.yaml file"
 run_case t1_3 lint "unpinned-uses"
 
-if gh issue list --repo "$repo" --search "Dependency Dashboard" --json title --jq '.[].title' | grep -q .; then
+dashboard=$(gh issue list --repo "$repo" --search "Dependency Dashboard" --json title --jq '.[].title')
+if [[ -n $dashboard ]]; then
   results+=("t1_5: dependency dashboard issue exists")
 else
   results+=("t1_5: no dependency dashboard issue found")
