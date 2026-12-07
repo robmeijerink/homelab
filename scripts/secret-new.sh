@@ -21,6 +21,7 @@ fi
 {
   echo "apiVersion: v1"
   echo "kind: Secret"
+  [[ -z ${SECRET_TYPE:-} ]] || echo "type: $SECRET_TYPE"
   echo "metadata:"
   echo "  name: $name"
   [[ $namespace == "-" ]] || echo "  namespace: $namespace"

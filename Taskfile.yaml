@@ -29,7 +29,7 @@ tasks:
       - test -f "$SOPS_AGE_KEY_FILE"
 
   secret:new:
-    desc: "Create an encrypted Secret: task secret:new -- FILE NAME NAMESPACE|- KEY..."
+    desc: "Create an encrypted Secret: [SECRET_TYPE=type] task secret:new -- FILE NAME NAMESPACE|- KEY..."
     cmds:
       - scripts/secret-new.sh {{.CLI_ARGS}}
 
