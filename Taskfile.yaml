@@ -24,7 +24,7 @@ tasks:
     desc: Create the age key outside the repo and print the public recipient
     cmds:
       - mkdir -p "$(dirname "$SOPS_AGE_KEY_FILE")"
-      - age-keygen -o "$SOPS_AGE_KEY_FILE"
+      - age-keygen -pq=false -o "$SOPS_AGE_KEY_FILE"
     status:
       - test -f "$SOPS_AGE_KEY_FILE"
 
