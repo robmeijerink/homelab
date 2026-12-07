@@ -86,7 +86,7 @@ tasks:
   lint:actions:
     cmds:
       - |
-        if git ls-files --cached --others --exclude-standard -- '.github/workflows/*.y*ml' | grep -q .; then
+        if [ -n "$(git ls-files --cached --others --exclude-standard -- '.github/workflows/*.y*ml')" ]; then
           actionlint
           zizmor --config .github/zizmor.yml --persona pedantic --min-severity medium .github
         fi
