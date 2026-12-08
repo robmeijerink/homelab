@@ -1,22 +1,22 @@
 apiVersion: v1
 kind: Secret
-type: kubernetes.io/dockerconfigjson
 metadata:
     name: ghcr-pull
+type: kubernetes.io/dockerconfigjson
 stringData:
-    .dockerconfigjson: ENC[AES256_GCM,data:WmkWcGwxEU2gn9ve02WtHnrTY5F81gWQaAVxO7/Cwdj5chrCbsXyJw==,iv:n/EYkNJYcO0im6uXHiVZviYXAXWmjlEK4EZin5vtipc=,tag:qV+uMZ8eqF3TcpUFeAU8lQ==,type:str]
+    .dockerconfigjson: ENC[AES256_GCM,data:j8hhryhnfmb/D+bTrAfzPDewB5QnkFJVokXrvKWOc00ZJxUSSb3BMPkWkrfplQ2m6XKuCvCrBD8aX5iensexFbWF6v+gR+98DDTGiTWJ/GZJT72eYfwohYqTQSJ2T6o5wSRrnY0GDZ9a,iv:a6Kj+ry5wSy9TDfLunDejjxTDXdwoDPJNIFnvp/OuBI=,tag:xcZi0F8mHJGKUxy5KOi4Ew==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxTW5BSGFpY0l2NWVyaDZy
-            QytiSkFLN3dBK2h6MWwzVGxyLzljUVMxOEdNClA4R0xFUVVVdUxBYTRkeFp6WlM1
-            a3V6RVRkeVNxdlFiN0tza2FGK0VZMTQKLS0tIEx0RUNmMVNxYk1wemdIZnhzNUtZ
-            UVhGKy9TellCeUhNR3pTV1lDYWg5R2MKifCerLO89QV7tbdqTZiTrGZU0WHABJfj
-            t8aSGwpLijm6+dGmBCaXO7BNMV0EbytTBYFp+jfEM7jlcwpA7qOeaQ==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBBL1JtaDh6V3NnV1QxZHpV
+            a3lxb1pLWnVONzZiWDBqQTdpVFkrMzNRTnprCkJ3Y3ljQ2FOKzkyY0wycnJoOTh3
+            MEF2WTZSWEN0YXI2ejNVNVRsOFZVbW8KLS0tIGJVT096T0NLSDl3eDc1b21Ec21G
+            Z0Y1QnNKaVM0MW9IbEorVENocnNSWVEKt33JDDxngYbUYYE9nntLag4xflUTblho
+            PLL+3+GUYw5lrC/HK/tdt094izbiSQtrFYRPeCf1DZtxbM6drQHVNg==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ep6g6n5ec0sp8untn0zmnu6a5c56jxphf0j4jc0fnwwy9vc7gehs4dxwd0
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-08T12:04:32Z"
-    mac: ENC[AES256_GCM,data:MMG7hJsFuIWqFaJnyMcB91ZKWG18MPw6TB1O7IGn5hTPRL0Fw3F9bFqsypOR+yIdKONatSlRnbIgxk5tqOCnZ5EA3/75bAuamuRdeUfJo4Piqrz654tG8befwsfgQeQ4RrX4cFYRbjJcPZVKNI+g+iBoBQX/bNuqVFFpCruHEzo=,iv:oGwv5NyLBXuwpgJXVsNlMdcL07tzUFyX1UAjaCaA4hk=,tag:H8ioUF0A5u4tWeG8gWmWpw==,type:str]
+    lastmodified: "2026-12-08T12:37:47Z"
+    mac: ENC[AES256_GCM,data:F8xhjyhrQIF/qbacmNeNu1NG8D8wRbjpgDjugi7nTJSJcoDr3WLKkPxjGEH+FnXKRJu6wHpb1GdCXmk9VAWnZBXzuEA72hVoh938szr6Tl20efV+ws3Ig19Wbp+1QNaDD3dMOKl8i9/TZhzIVhR+LAXN0tg4dRhjKLG1efCG5UQ=,iv:ZH6Ua20sInTbrD/3vg/zYWxD3k5Ghph/ZPE30F6/+90=,tag:GzCs0lROhg2WuuYcrX+Eeg==,type:str]
     version: 3.13.3
