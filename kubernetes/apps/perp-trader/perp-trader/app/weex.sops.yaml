@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: weex
+stringData:
+    WEEX_API_KEY: ENC[AES256_GCM,data:oz58U9T9SP+UTIZt2TgSYLdBnvGwH+//K8GbgM69/1Ia9P75Tw==,iv:2OcV2CldDRyBkgj2PPPHZyVFM9Sq+4JB1EAWLnRG3tE=,tag:0P5S460TwxLLUYcbSFLV2g==,type:str]
+    WEEX_API_SECRET: ENC[AES256_GCM,data:cIWuG6EAYXHhit85QLTTvXMRt/nd4MoEHsZjOpUfCJwEpVPrepuRk4n/Cw9+tcT/TWZsub+E2cqnYmwUHtc7tw==,iv:rxjO6rDm/QcIptP2SW8KPuFe/N+D/j6HbhD/yp0/CzQ=,tag:qn0hqz3ZhaifaTNRWbABmg==,type:str]
+    WEEX_API_PASSPHRASE: ENC[AES256_GCM,data:veD0eYKkBZ0tajGhSoLhuvpT0wE=,iv:FbPSprFthlXOx4oPHrc5f/HP4XpX+i5SBN3PwLjOdqo=,tag:SCd3biUjbgUhu/ajoOelMg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvLzdiMUpzVjFmMnJpNlRk
+            YUx2Ry9OTXlLVnNCU3ptWUVxeVhpQTNFL0ZjClUrT1dZeEVkTDBNbExSa3M2cTVP
+            bWNMeUlxaXhwVFZlWERwcDdSMC9idFEKLS0tIGNrZG5UMnV5WmZqZm4xaGFBTHZT
+            UXVIcHdzN1NLbUZUM1QrZHh4WHpPancKIZYa/coSCDh/mgMJCnIrIwMdpisW1JK1
+            vaJTPbMcVnL6SXeXfBJq/fEEsLn3BBi6p6WZJnMRCpRAxGS9APJlMw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ep6g6n5ec0sp8untn0zmnu6a5c56jxphf0j4jc0fnwwy9vc7gehs4dxwd0
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T12:06:06Z"
+    mac: ENC[AES256_GCM,data:fdRmzSqoiY7bK+DUoDOHFD91Yl9pwAffMpOlkTnYtWkoJU8lFtiMAZYlENzQQBAK59zQBajmbgzn++XC4GFewxFKGaZ8JTmOZ8ow2t/EqtkugdZhHtD6K/BABxXJQXY57Qsv/13Qq5Rbf0w4L8qASmzL7OtA4N96EW7wutmdHlg=,iv:CzOfPHylpyRkmD2Xwz6qY78GDAz95ye7ICcPRyoHrX0=,tag:2kXe5JmbEu5acHxmBIbqeQ==,type:str]
+    version: 3.13.3

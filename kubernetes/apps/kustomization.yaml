@@ -5,4 +5,5 @@ resources:
   - metrics-server
   - local-path-storage
   - namespaces
+  - perp-trader
   - policies
