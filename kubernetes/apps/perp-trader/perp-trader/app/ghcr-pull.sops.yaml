@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+type: kubernetes.io/dockerconfigjson
+metadata:
+    name: ghcr-pull
+stringData:
+    .dockerconfigjson: ENC[AES256_GCM,data:WmkWcGwxEU2gn9ve02WtHnrTY5F81gWQaAVxO7/Cwdj5chrCbsXyJw==,iv:n/EYkNJYcO0im6uXHiVZviYXAXWmjlEK4EZin5vtipc=,tag:qV+uMZ8eqF3TcpUFeAU8lQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxTW5BSGFpY0l2NWVyaDZy
+            QytiSkFLN3dBK2h6MWwzVGxyLzljUVMxOEdNClA4R0xFUVVVdUxBYTRkeFp6WlM1
+            a3V6RVRkeVNxdlFiN0tza2FGK0VZMTQKLS0tIEx0RUNmMVNxYk1wemdIZnhzNUtZ
+            UVhGKy9TellCeUhNR3pTV1lDYWg5R2MKifCerLO89QV7tbdqTZiTrGZU0WHABJfj
+            t8aSGwpLijm6+dGmBCaXO7BNMV0EbytTBYFp+jfEM7jlcwpA7qOeaQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ep6g6n5ec0sp8untn0zmnu6a5c56jxphf0j4jc0fnwwy9vc7gehs4dxwd0
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T12:04:32Z"
+    mac: ENC[AES256_GCM,data:MMG7hJsFuIWqFaJnyMcB91ZKWG18MPw6TB1O7IGn5hTPRL0Fw3F9bFqsypOR+yIdKONatSlRnbIgxk5tqOCnZ5EA3/75bAuamuRdeUfJo4Piqrz654tG8befwsfgQeQ4RrX4cFYRbjJcPZVKNI+g+iBoBQX/bNuqVFFpCruHEzo=,iv:oGwv5NyLBXuwpgJXVsNlMdcL07tzUFyX1UAjaCaA4hk=,tag:H8ioUF0A5u4tWeG8gWmWpw==,type:str]
+    version: 3.13.3

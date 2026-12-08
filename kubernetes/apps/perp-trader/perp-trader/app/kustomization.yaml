@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - pvc.yaml
+  - deployment.yaml
+  - networkpolicy.yaml
+  - ghcr-pull.sops.yaml
+  - weex.sops.yaml
+  - telegram.sops.yaml
+configMapGenerator:
+  - name: perp-trader-config
+    files:
+      - live.json
+components:
+  - ../../../../components/default-deny

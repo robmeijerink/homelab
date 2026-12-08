@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: telegram
+stringData:
+    TELEGRAM_BOT_TOKEN: ENC[AES256_GCM,data:FlQSDE68lFHzHRS4ox6RpTu9wf+2muVqm9ACWuZT1A5fVhTjHZ4tHkiXqM+wqA==,iv:0Wn1aJ7GgduqnI2pWHNW6+JTQn+e2BKMmR4ReZLWP+s=,tag:b8n4Lzl8iZMV8gJd5bWalQ==,type:str]
+    TELEGRAM_CHAT_ID: ENC[AES256_GCM,data:SJyxDICgxzRG,iv:xwD6q8PQ+0nGXRBdIf/wMRNF39t5dXFk+mZYiRG3sYQ=,tag:azLGhjLJWX7XQQTjeCgmAQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBpRk1mY010SlNxL3ZweS9I
+            YWpaTDh3Q01YV0Q1UTNFNVdBMkUzclhrTmhRCmZDN2tGUlhkcHE2SFdUNUdDZDd3
+            L251U0I0OElIZlhLYlFIK0lkZ3dmU2MKLS0tIEZoL0d6QzBnQTRsd2l1UDNEaTZn
+            RmtJM04yeVN3a3VybnhITWdweEZXcHMKohSFIBWV1duSf3ebcQf0BoEXUEw2ENju
+            J0kBKgQoPg6AcMNFlMBphSPcQf3DSGYnzqn5eyYnSo+VnhCQiUCmFg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ep6g6n5ec0sp8untn0zmnu6a5c56jxphf0j4jc0fnwwy9vc7gehs4dxwd0
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T12:06:44Z"
+    mac: ENC[AES256_GCM,data:XFry3S//qx1Yxv6xuYbh9n7kKqmBRJ2FFDvrUiC6vjhWiCkf5opn2y8HLUwOE0j1lvWYwJrwpOjwrUyUTnnRWaTVNWMshAPEGCLwP/uvcLEEMvEkw57wt7zjgCjFdpjnrjl7A8mURxyAAd6W73lEuMYDU1i4I68KNXGAJPpmYQE=,iv:VpEHevobyjgVrrZTYnrTs4WrFH4RymCgK9djmxbPYbA=,tag:rsSXx+eu6J4d4gIgAsF8Pw==,type:str]
+    version: 3.13.3

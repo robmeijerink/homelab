@@ -8,6 +8,9 @@
   flux: {
     managerFilePatterns: ["/^kubernetes/.+\\.yaml$/"],
   },
+  kubernetes: {
+    managerFilePatterns: ["/^kubernetes/apps/.+\\.yaml$/"],
+  },
   customManagers: [
     {
       customType: "regex",

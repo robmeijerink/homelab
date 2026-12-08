@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: perp-trader
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: perp-trader
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: perp-trader
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: perp-trader
+          image: ghcr.io/robmeijerink/perp-trader:0.1.0@sha256:03db07f2d57551debbdfb1e3be0edd0597f8e919f467f23874ce4c0bdfb37128
+          args: ["--dry-run"]
+          envFrom:
+            - secretRef:
+                name: weex
+            - secretRef:
+                name: telegram
+                optional: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 256Mi
+          startupProbe:
+            exec:
+              command: ["/usr/local/bin/live", "--health"]
+            periodSeconds: 30
+            failureThreshold: 40
+          livenessProbe:
+            exec:
+              command: ["/usr/local/bin/live", "--health"]
+            periodSeconds: 60
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command: ["/usr/local/bin/live", "--health"]
+            periodSeconds: 60
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: config
+              mountPath: /app/config
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: perp-trader-data
+        - name: config
+          configMap:
+            name: perp-trader-config

@@ -1,0 +1,16 @@
+{
+  "symbol": "BTCUSDT",
+  "okx_symbol": "BTC-USDT-SWAP",
+  "risk_per_trade": "0.01",
+  "daily_loss_limit": "0.03",
+  "tp1_fraction": "0.33",
+  "poll_seconds": 60,
+  "warmup_days": 220,
+  "stale_after_minutes": 20,
+  "market_db": "data/market.db",
+  "journal_db": "data/perp-trader.db",
+  "live_dir": "data/live",
+  "production": false,
+  "hug": false,
+  "phases": true
+}
