@@ -28,7 +28,6 @@ spec:
       containers:
         - name: perp-trader
           image: ghcr.io/robmeijerink/perp-trader:0.1.0@sha256:03db07f2d57551debbdfb1e3be0edd0597f8e919f467f23874ce4c0bdfb37128
-          args: ["--dry-run"]
           envFrom:
             - secretRef:
                 name: weex
