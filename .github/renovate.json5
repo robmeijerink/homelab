@@ -5,6 +5,16 @@
   minimumReleaseAge: "3 days",
   prConcurrentLimit: 5,
   labels: ["dependencies"],
+  // The perp-trader image on ghcr.io is private. The Mend app reads no encrypted secrets from this file: the
+  // token (classic PAT, read:packages) is stored as GHCR_READ_TOKEN under Credentials at developer.mend.io.
+  hostRules: [
+    {
+      hostType: "docker",
+      matchHost: "ghcr.io",
+      username: "robmeijerink",
+      password: "{{ secrets.GHCR_READ_TOKEN }}",
+    },
+  ],
   flux: {
     managerFilePatterns: ["/^kubernetes/.+\\.yaml$/"],
   },
@@ -43,6 +53,13 @@
     {
       groupName: "cilium",
       matchPackageNames: ["/cilium/"],
+    },
+    {
+      // Our own releases: no waiting period, never automerged (a release restarts the trading bot).
+      matchPackageNames: ["ghcr.io/robmeijerink/perp-trader"],
+      minimumReleaseAge: null,
+      automerge: false,
+      addLabels: ["perp-trader"],
     },
   ],
 }
