@@ -13,3 +13,8 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
+  # The app's Secrets are SOPS-encrypted; the patch in flux-instance.yaml only reaches the root Kustomization.
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
