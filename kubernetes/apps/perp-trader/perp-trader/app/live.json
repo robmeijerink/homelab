@@ -12,5 +12,7 @@
   "live_dir": "data/live",
   "production": false,
   "hug": false,
-  "phases": true
+  "phases": false,
+  "trend": true,
+  "epoch1": false
 }
